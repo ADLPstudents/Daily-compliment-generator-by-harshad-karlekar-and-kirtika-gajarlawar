@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Compliment Generator</title>
+<style>
+body {
+font-family: Arial;
+background-color: #e8e8e8;
+text-align: center;
+padding: 40px;
+}
+
+h1 {
+color: #333;
+font-size: 28px;
+}
+
+div {
+background-color: white;
+padding: 25px;
+margin: 30px auto;
+width: 450px;
+border-radius: 8px;
+}
+
+p {
+font-size: 18px;
+color: #444;
+}
+
+button {
+background-color: #4CAF50;
+color: white;
+padding: 10px 20px;
+font-size: 15px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+
+button:hover {
+background-color: #45a049;
+}
+</style>
+</head>
+<body>
+
+<h1>Daily Compliment Generator</h1>
+
+<div>
+<p>Click button to see your compliment!</p>
+</div>
+
+<button onclick="getCompliment()">Get Compliment</button>
+
+<script>
+var compliments = [
+"You are amazing!",
+"Your smile is beautiful!",
+"You have great personality!",
+"You are very kind!",
+"You make world better!",
+"You are talented!",
+"You have beautiful heart!",
+"You are strong!",
+"You bring joy!",
+"You are special!",
+"You have great energy!",
+"You are thoughtful!",
+"You have positive attitude!",
+"You inspire others!",
+"You are loved!",
+"You have wonderful qualities!",
+"You are smart!",
+"You have great humor!",
+"You are beautiful!",
+"You make people happy!"
+];
+
+var todayDate = "";
+var shownToday = [];
+
+function getDate() {
+var d = new Date();
+var day = d.getDate();
+var month = d.getMonth() + 1;
+var year = d.getFullYear();
+return day + "/" + month + "/" + year;
+}
+
+function getCompliment() {
+var currentDate = getDate();
+var pTag = document.getElementsByTagName("p")[0];
+
+if (todayDate != currentDate) {
+shownToday = [];
+todayDate = currentDate;
+}
+
+if (shownToday.length == compliments.length) {
+shownToday = [];
+}
+
+var randomNum;
+do {
+randomNum = Math.floor(Math.random() * compliments.length);
+} while (shownToday.indexOf(randomNum) > -1);
+
+shownToday.push(randomNum);
+pTag.innerHTML = compliments[randomNum];
+}
+
+window.onload = function() {
+getCompliment();
+};
+</script>
+<p style="font-family: Verdana, Geneva, Tahoma, sans-serif;">Developed by Harshad karlekar and Kirtika gajarlawar</p>
+</body>
+</html>
